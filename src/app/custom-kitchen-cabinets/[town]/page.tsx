@@ -52,23 +52,23 @@ const searchOverrides: Record<string, { title: string; description: string; h1?:
   "new-hope": {
     title: "New Hope Cabinets: Custom Wood Kitchens",
     description:
-      "Wood kitchen cabinets for New Hope and Solebury homes: white oak, walnut or painted, with plywood boxes, dovetail drawers and a lifetime warranty. Request a quote.",
+      "Wood kitchen cabinets for New Hope & Solebury: white oak, walnut or painted with plywood boxes, dovetail drawers & lifetime warranty. Request a quote.",
     h1: "Custom wood kitchen cabinets in New Hope, PA.",
   },
   easton: {
     title: "Custom Cabinets in Easton, PA",
     description:
-      "Custom cabinets for Easton homes, from College Hill Victorians to Palmer colonials: plywood boxes, dovetail drawers and a lifetime warranty. Request a consultation.",
+      "Custom cabinets for Easton homes — College Hill Victorians to Palmer colonials: plywood boxes, dovetail drawers, lifetime warranty. Request a quote.",
   },
   bethlehem: {
     title: "Custom Kitchen Cabinets in Bethlehem, PA",
     description:
-      "Custom kitchen cabinets for Bethlehem homes, from historic-district stone to Southside rowhomes: plywood boxes, dovetail drawers, lifetime warranty. Request a consultation.",
+      "Custom kitchen cabinets for Bethlehem homes — Historic District to Southside: plywood boxes, dovetail drawers, lifetime warranty. Request a quote.",
   },
   allentown: {
     title: "Custom Kitchen Cabinets in Allentown, PA",
     description:
-      "Custom kitchen cabinets for Allentown homes, from West End Tudors to center-city rowhomes: plywood boxes, dovetail drawers, lifetime warranty. Request a consultation.",
+      "Custom kitchen cabinets for Allentown homes — West End Tudors to rowhomes: plywood boxes, dovetail drawers, lifetime warranty. Request a quote.",
   },
 };
 

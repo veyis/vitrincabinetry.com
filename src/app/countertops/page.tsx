@@ -8,9 +8,9 @@ import { site } from "@/lib/site";
 import { breadcrumbSchema, serviceSchema, faqPageJsonLd, toJsonLd } from "@/lib/schema";
 import { shareMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = "Quartz & Granite Countertops in Easton, PA";
+const PAGE_TITLE = "Countertop Showroom in Easton, PA";
 const PAGE_DESC =
-  "Quartz, granite, and porcelain countertops templated, fabricated, and installed from Easton, PA. Paired with our cabinets or fitted to yours. Serving Bucks County and the Lehigh Valley.";
+  "Visit our Easton, PA countertop showroom for quartz, granite, and porcelain slabs — templated, fabricated & installed across the Lehigh Valley and Bucks County.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
