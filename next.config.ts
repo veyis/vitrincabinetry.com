@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
+    remotePatterns: [
+      { protocol: "https", hostname: "media.pxlpeak.com" },
+      { protocol: "https", hostname: "api.pxlpeak.com" },
+    ],
   },
 
   async headers() {

@@ -6,7 +6,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 import { breadcrumbSchema, toJsonLd } from "@/lib/schema";
+import { getLiveProjects } from "@/lib/pxlpeak-cms";
 import PortfolioGrid from "./PortfolioGrid";
+
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Portfolio — Custom Kitchens",
@@ -15,7 +18,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
 };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const liveProjects = await getLiveProjects();
   const pageUrl = `${site.url}/portfolio`;
 
   return (
@@ -50,7 +54,7 @@ export default function PortfolioPage() {
 
       <section>
         <div className="container">
-          <PortfolioGrid />
+          <PortfolioGrid items={liveProjects} />
         </div>
       </section>
 

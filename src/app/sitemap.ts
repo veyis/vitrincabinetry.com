@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { towns } from "@/lib/towns";
-import { projects } from "@/lib/projects";
 import { guides } from "@/lib/guides";
 import { team } from "@/lib/team";
+import { getLiveProjects } from "@/lib/pxlpeak-cms";
 
 const base = site.url;
 
@@ -29,7 +29,8 @@ const UPDATED = {
   team: "2026-11-05",          // src/app/team/** & src/lib/team.ts
 } as const;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const liveProjects = await getLiveProjects({ allowStaticFallback: true });
 
   const core: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: UPDATED.core, changeFrequency: "weekly", priority: 1.0 },
@@ -79,7 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  const projectPages: MetadataRoute.Sitemap = projects.map((p) => ({
+  const projectPages: MetadataRoute.Sitemap = liveProjects.map((p) => ({
     url: `${base}/portfolio/${p.slug}`,
     lastModified: UPDATED.projects,
     changeFrequency: "monthly",

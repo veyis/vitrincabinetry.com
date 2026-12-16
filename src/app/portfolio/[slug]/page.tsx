@@ -1,23 +1,32 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
-import { projects, getProject } from "@/lib/projects";
+import { getLiveProject, getLiveProjects } from "@/lib/pxlpeak-cms";
 import { breadcrumbSchema, portfolioProjectJsonLd, toJsonLd } from "@/lib/schema";
 import { shareMetadata } from "@/lib/seo";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
 type PageParams = { params: Promise<{ slug: string }> };
 
+function resolveImageUrl(image: string): string {
+  return /^https?:\/\//.test(image) ? image : `${site.url}${image}`;
+}
+
 export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  const live = await getLiveProjects({ allowStaticFallback: true });
+  return live.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getLiveProject(slug);
   if (!project) return {};
   const title = `${project.title} — Project by Vitrin Cabinetry`;
   return {
@@ -33,17 +42,19 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 
 export default async function ProjectPage({ params }: PageParams) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const allProjects = await getLiveProjects();
+  const project = allProjects.find((p) => p.slug === slug);
   if (!project) notFound();
 
   const pageUrl = `${site.url}/portfolio/${slug}`;
-  const related = projects.filter((p) => p.slug !== slug).slice(0, 3);
+  const related = allProjects.filter((p) => p.slug !== slug).slice(0, 3);
+  const [heroPhoto, ...detailPhotos] = project.photos ?? [];
 
   const creativeWorkSchema = portfolioProjectJsonLd({
     name: project.title,
     description: project.summary,
     url: pageUrl,
-    imageUrl: `${site.url}${project.image}`,
+    imageUrl: resolveImageUrl(project.image),
     dateCreated: `${project.year}-01-01`,
     locationCreated: project.town,
     keywords: [project.style, project.town, ...project.scope].join(", "),
@@ -72,28 +83,58 @@ export default async function ProjectPage({ params }: PageParams) {
 
       <section className="section--tight">
         <div className="container">
-          <div
-            className="img-placeholder"
-            style={{ minHeight: "520px", marginBottom: "2rem" }}
-            role="img"
-            aria-label={`${project.title} — hero photo coming soon`}
-          >
-            {project.title} — hero photo coming soon
-          </div>
+          {heroPhoto ? (
+            <div style={{ marginBottom: "2rem" }}>
+              <Image
+                src={heroPhoto.url}
+                alt={heroPhoto.alt}
+                width={heroPhoto.width}
+                height={heroPhoto.height}
+                priority
+                sizes="(min-width: 1200px) 1140px, 100vw"
+                style={{ width: "100%", height: "auto", borderRadius: "12px", objectFit: "cover" }}
+              />
+            </div>
+          ) : (
+            <div
+              className="img-placeholder"
+              style={{ minHeight: "520px", marginBottom: "2rem" }}
+              role="img"
+              aria-label={`${project.title} — hero photo coming soon`}
+            >
+              {project.title} — hero photo coming soon
+            </div>
+          )}
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="img-placeholder"
-                style={{ minHeight: "240px" }}
-                role="img"
-                aria-label={`${project.title} — detail ${i} coming soon`}
-              >
-                Detail {i} — coming soon
-              </div>
-            ))}
-          </div>
+          {detailPhotos.length > 0 ? (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
+              {detailPhotos.map((photo) => (
+                <Image
+                  key={photo.url}
+                  src={photo.url}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  style={{ width: "100%", height: "auto", borderRadius: "10px", objectFit: "cover" }}
+                />
+              ))}
+            </div>
+          ) : (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="img-placeholder"
+                  style={{ minHeight: "240px" }}
+                  role="img"
+                  aria-label={`${project.title} — detail ${i} coming soon`}
+                >
+                  Detail {i} — coming soon
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

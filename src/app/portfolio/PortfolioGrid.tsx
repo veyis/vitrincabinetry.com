@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { projects, type Project } from "@/lib/projects";
+import { projects } from "@/lib/projects";
+import type { LiveProject } from "@/lib/pxlpeak-cms";
 
 type Chip = {
   label: string;
@@ -18,7 +20,9 @@ const CHIPS: Chip[] = [
   { label: "Built-ins", value: "built-ins" },
 ];
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p }: { p: LiveProject }) {
+  const hasRealPhoto = Boolean(p.photos?.[0]?.url || /^https?:\/\//.test(p.image));
+  const photoUrl = p.photos?.[0]?.url ?? p.image;
   return (
     <Link
       href={`/portfolio/${p.slug}`}
@@ -30,14 +34,26 @@ function ProjectCard({ p }: { p: Project }) {
         background: "var(--background)",
       }}
     >
-      <div
-        className="img-placeholder"
-        style={{ minHeight: "260px", border: "none", borderRadius: 0, fontSize: "0.8rem" }}
-        role="img"
-        aria-label={`${p.title} — photo coming soon`}
-      >
-        {p.title} — photo coming soon
-      </div>
+      {hasRealPhoto ? (
+        <div style={{ position: "relative", minHeight: "260px", width: "100%" }}>
+          <Image
+            src={photoUrl}
+            alt={p.photos?.[0]?.alt || p.title}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            style={{ objectFit: "cover" }}
+          />
+        </div>
+      ) : (
+        <div
+          className="img-placeholder"
+          style={{ minHeight: "260px", border: "none", borderRadius: 0, fontSize: "0.8rem" }}
+          role="img"
+          aria-label={`${p.title} — photo coming soon`}
+        >
+          {p.title} — photo coming soon
+        </div>
+      )}
       <div style={{ padding: "1.5rem" }}>
         <div style={{ color: "var(--primary)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: "0.5rem" }}>
           {p.style} · {p.town}
@@ -52,13 +68,13 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-export default function PortfolioGrid() {
+export default function PortfolioGrid({ items = projects }: { items?: LiveProject[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const filtered =
     selectedCategory === "all"
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      ? items
+      : items.filter((p) => p.category === selectedCategory);
 
   return (
     <>
