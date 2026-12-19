@@ -10,13 +10,14 @@ if (process.env.VERCEL_ENV === "production" && (!street.trim() || street.include
 
 // Static pages can't carry a per-request nonce, so inline scripts stay allowed.
 // React needs eval in development only.
+const isDev = process.env.NODE_ENV === "development";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://*.clarity.ms`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://*.clarity.ms`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com",
+  `connect-src 'self'${isDev ? " ws: http:" : ""} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -27,6 +28,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,
+  allowedDevOrigins: [
+    "127.0.0.1",
+    "10.*.*.*",
+    "192.168.*.*",
+    "172.*.*.*",
+    "*.local",
+  ],
 
   images: {
     formats: ["image/avif", "image/webp"],
@@ -42,7 +50,9 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          ...(!isDev
+            ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]
+            : []),
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
