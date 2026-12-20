@@ -128,6 +128,56 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Message too long" }, { status: 400 });
   }
 
+  // The portal (portal.pxlpeak.com/api/leads) when its key is set: it stores the lead, emails the recipients on
+  // its website page and sends the visitor's thank-you. Without the key, the old service below runs unchanged.
+  const portalKey = process.env.PORTAL_LEAD_KEY?.trim();
+  if (portalKey) {
+    const fields: Record<string, string> = {};
+    const addField = (k: string, v: unknown) => {
+      if (typeof v === "string" && v.trim()) fields[k] = v.trim().slice(0, 1000);
+    };
+    addField("project", PROJECT_TYPE_LABEL[body.projectType!] ?? body.projectType);
+    addField("audience", body.audienceType);
+    addField("referrer", req.headers.get("referer"));
+    try {
+      const resp = await fetch(`${process.env.PORTAL_API_URL?.trim() || "https://portal.pxlpeak.com/api"}/leads`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${portalKey}`,
+          "X-Visitor-IP": ipAddress.slice(0, 100),
+        },
+        body: JSON.stringify({
+          id: crypto.randomUUID(),
+          form: "contact",
+          name: `${body.firstName} ${body.lastName}`.trim().slice(0, 200),
+          email: body.email,
+          phone: body.phone || undefined,
+          message: body.message!.slice(0, 5000),
+          fields,
+          website: isString(body.honeypot) ? "filled" : "",
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const result = (await resp.json().catch(() => ({}))) as { id?: string; error?: string };
+      if (resp.status === 400) {
+        return NextResponse.json({ error: result.error || "Please check your form details and try again." }, { status: 400 });
+      }
+      if (resp.status === 429) {
+        return NextResponse.json({ error: "Too many inquiries submitted. Please wait a few minutes and try again." }, { status: 429 });
+      }
+      if (!resp.ok) {
+        console.error("Portal leads API error:", resp.status);
+        return NextResponse.json({ error: "Could not send message" }, { status: 500 });
+      }
+      // A filled trap field gets 200 with no id: answer as usual, so a bot sees nothing different.
+      return NextResponse.json({ ok: true, id: result.id ?? crypto.randomUUID() });
+    } catch (error) {
+      console.error("Contact form error:", error);
+      return NextResponse.json({ error: "Could not send message" }, { status: 500 });
+    }
+  }
+
   const apiUrl = process.env.PXLPEAK_API_URL;
   const apiKey = process.env.PXLPEAK_API_KEY;
   if (!apiUrl || !apiKey) {
