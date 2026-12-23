@@ -86,7 +86,7 @@ export default function ProcessPage() {
               <li key={s.title} className="step">
                 <div className="step__num">{String(i + 1).padStart(2, "0")}</div>
                 <div className="step__body">
-                  <h3>{s.title}</h3>
+                  <h2>{s.title}</h2>
                   <div style={{ color: "var(--primary)", fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "0.6rem" }}>
                     {s.duration}
                   </div>

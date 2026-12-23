@@ -77,7 +77,7 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
               </div>
               
               <div style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: "1px solid var(--border)" }}>
-                <h3 style={{ fontSize: "1.2rem", marginBottom: "1rem" }}>Work with {member.name}</h3>
+                <h2 style={{ fontSize: "1.2rem", marginBottom: "1rem" }}>Work with {member.name}</h2>
                 <Link href="/contact" className="btn-primary">Start your project</Link>
               </div>
             </div>

@@ -52,6 +52,14 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm lint
 
+      - name: Tests (lead delivery contract)
+        if: ${{ !cancelled() }}
+        run: pnpm test
+
       - name: Design tokens (drift ratchet + contrast)
         if: ${{ !cancelled() }}
         run: pnpm verify:design-tokens
+
+      - name: Production build
+        if: ${{ !cancelled() }}
+        run: pnpm build

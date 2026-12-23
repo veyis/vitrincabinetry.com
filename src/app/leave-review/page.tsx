@@ -59,7 +59,7 @@ export default function LeaveReviewPage() {
           </div>
 
           <div style={{ marginTop: "4rem", paddingTop: "2rem", borderTop: "1px solid var(--border)" }}>
-            <h3 style={{ fontSize: "1.2rem", marginBottom: "0.5rem" }}>Need help with your order?</h3>
+            <h2 style={{ fontSize: "1.2rem", marginBottom: "0.5rem" }}>Need help with your order?</h2>
             <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", marginBottom: "1rem" }}>
               If anything isn&apos;t 100% right with your installation, please contact us directly so we can fix it.
             </p>

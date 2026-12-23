@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { site } from "@/lib/site";
 
 const cabinetsLinks = [
   { href: "/cabinets/stock", label: "Vitrin Stock" },
@@ -97,6 +98,10 @@ export default function Navbar() {
           <span className="navbar__wordmark-sub">Cabinetry</span>
         </span>
       </Link>
+
+      <a className="navbar__call" href={`tel:${site.phone}`} aria-label={`Call ${site.phoneDisplay}`}>
+        Call
+      </a>
 
       <button
         ref={toggleRef}

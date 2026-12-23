@@ -11,6 +11,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check": "pnpm typecheck && pnpm lint",
+    "test": "node --test --import ./tests/unit/register-alias.mjs tests/unit/contact-route.test.mjs",
+    "verify": "next typegen && pnpm check && pnpm verify:design-tokens && pnpm test && pnpm build",
     "test:a11y": "playwright test tests/e2e/a11y.spec.ts --project=chromium",
     "knip": "knip",
     "checkly:test": "checkly test",

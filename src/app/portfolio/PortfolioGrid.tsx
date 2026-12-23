@@ -58,7 +58,7 @@ function ProjectCard({ p }: { p: LiveProject }) {
         <div style={{ color: "var(--primary)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: "0.5rem" }}>
           {p.style} · {p.town}
         </div>
-        <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>{p.title}</h3>
+        <h2 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>{p.title}</h2>
         <p style={{ color: "var(--text-secondary)", lineHeight: 1.55, fontSize: "0.95rem" }}>{p.summary}</p>
         <div style={{ marginTop: "1rem", color: "var(--primary)", fontWeight: 600, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "1px" }}>
           View Project →

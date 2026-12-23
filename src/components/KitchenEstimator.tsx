@@ -401,7 +401,15 @@ export default function KitchenEstimator({ townName = "Upper Bucks", townSlug = 
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", justifyContent: "center" }}>
             <Link
-              href={`/contact?town=${townSlug || "local"}`}
+              href={{
+                pathname: "/contact",
+                query: {
+                  ...(townSlug && { town: townName }),
+                  layout: LAYOUTS.find((l) => l.id === layout)!.name,
+                  scenario: TIERS.find((t) => t.id === tier)!.name,
+                  range: `$${estimate.low} – $${estimate.high}`,
+                },
+              }}
               className="btn-primary"
               style={{
                 textAlign: "center",

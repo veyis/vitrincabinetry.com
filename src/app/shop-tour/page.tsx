@@ -105,7 +105,7 @@ export default function ShopTourPage() {
               aria-label="Video tour of the Vitrin Cabinetry workshop in Easton, Pennsylvania"
               style={{ display: "block", width: "100%", height: "auto" }}
             >
-              <source src="/videos/vitrin-cabinetry-shop-tour-workshop-quakertown.mp4" type="video/mp4" />
+              <source src="/videos/vitrin-cabinetery-shop-tour-workshop-quakertown.mp4" type="video/mp4" />
               Your browser does not support embedded video. You can still book an in-person shop tour below.
             </video>
           </div>
@@ -161,7 +161,7 @@ export default function ShopTourPage() {
               description:
                 "Walk through the Vitrin Cabinetry workshop where Signature kitchens are designed, built, and finished before delivery.",
               thumbnailUrl: `${site.url}/images/heros/craftsman-hand-planing-white-oak-quakertown-workshop.png`,
-              contentUrl: `${site.url}/videos/vitrin-cabinetry-shop-tour-workshop-quakertown.mp4`,
+              contentUrl: `${site.url}/videos/vitrin-cabinetery-shop-tour-workshop-quakertown.mp4`,
               uploadDate: "2026-05-01",
             })
           ),

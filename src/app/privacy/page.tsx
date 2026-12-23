@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             with it.
           </p>
 
-          <h3>Information you give us</h3>
+          <h2 className="prose__h">Information you give us</h2>
           <p>
             When you submit our contact form or request a quote, we collect the details you
             provide: your name, email address, phone number (optional), what kind of buyer you are,
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             third parties for their marketing.
           </p>
 
-          <h3>Information collected automatically</h3>
+          <h2 className="prose__h">Information collected automatically</h2>
           <p>
             When you submit a form we also record your IP address, browser user-agent, the page you
             submitted from, and an approximate location derived from your IP. We use these signals
@@ -57,20 +57,20 @@ export default function PrivacyPage() {
             be sent to the email address you provided.
           </p>
 
-          <h3>Analytics</h3>
+          <h2 className="prose__h">Analytics</h2>
           <p>
             We use privacy-respecting, aggregate analytics to understand how the site is used
             (page views, referrers, approximate region). We do not run cross-site advertising
             trackers.
           </p>
 
-          <h3>Retention</h3>
+          <h2 className="prose__h">Retention</h2>
           <p>
             Inquiry records are kept for as long as needed to serve your project and meet our
             business and legal obligations. You can ask us to delete your inquiry data at any time.
           </p>
 
-          <h3>Your choices</h3>
+          <h2 className="prose__h">Your choices</h2>
           <p>
             To access, correct, or delete information you&apos;ve sent us, email{" "}
             <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a> or call{" "}
@@ -78,13 +78,13 @@ export default function PrivacyPage() {
             respond within a reasonable time.
           </p>
 
-          <h3>Children</h3>
+          <h2 className="prose__h">Children</h2>
           <p>
             The site is intended for adults arranging cabinetry and remodeling work. We do not
             knowingly collect information from children under 13.
           </p>
 
-          <h3>Changes</h3>
+          <h2 className="prose__h">Changes</h2>
           <p>
             If we change this policy, we&apos;ll update this page and the date above. Questions?
             Contact us at{" "}

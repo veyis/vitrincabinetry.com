@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
+import { site } from "@/lib/site";
+import { estimateSummary } from "@/lib/estimate-summary";
 
 const ALLOWED_TYPES = [
   "trade",
@@ -32,6 +34,8 @@ const inputStyle: React.CSSProperties = {
   background: "var(--background)",
   border: "1px solid var(--border)",
   padding: "0.8rem",
+  width: "100%",
+  minWidth: 0,
   color: "var(--text)",
   borderRadius: "4px",
   font: "inherit",
@@ -49,6 +53,12 @@ export default function ContactForm() {
 
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  // The form is replaced on success, so move focus to the confirmation.
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -95,14 +105,15 @@ export default function ContactForm() {
       }
     } catch (err) {
       setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "Something went wrong");
+      // fetch rejects with a TypeError ("Failed to fetch") when the request never got through.
+      setErrorMessage(err instanceof Error && !(err instanceof TypeError) ? err.message : "We couldn't send your message.");
     }
   }
 
   if (status === "success") {
     return (
       <div style={{ textAlign: "center", padding: "2rem 0" }}>
-        <h3 style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>Thank you.</h3>
+        <h3 ref={successRef} tabIndex={-1} style={{ fontSize: "1.5rem", marginBottom: "0.75rem" }}>Thank you.</h3>
         <p style={{ color: "var(--text-secondary)" }}>
           Your inquiry is in. We will follow up about your project. Pricing, availability, and any appointment arrangements will be confirmed with you.
         </p>
@@ -123,25 +134,25 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "1rem" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
           <label htmlFor="firstName" style={labelStyle}>First Name</label>
-          <input id="firstName" name="firstName" type="text" required autoComplete="given-name" style={inputStyle} />
+          <input id="firstName" maxLength={100} name="firstName" type="text" required autoComplete="given-name" style={inputStyle} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
           <label htmlFor="lastName" style={labelStyle}>Last Name</label>
-          <input id="lastName" name="lastName" type="text" required autoComplete="family-name" style={inputStyle} />
+          <input id="lastName" maxLength={100} name="lastName" type="text" required autoComplete="family-name" style={inputStyle} />
         </div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
         <label htmlFor="email" style={labelStyle}>Email Address</label>
-        <input id="email" name="email" type="email" required autoComplete="email" style={inputStyle} />
+        <input id="email" maxLength={255} name="email" type="email" required autoComplete="email" style={inputStyle} />
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
         <label htmlFor="phone" style={labelStyle}>Phone (optional)</label>
-        <input id="phone" name="phone" type="tel" autoComplete="tel" style={inputStyle} />
+        <input id="phone" maxLength={50} name="phone" type="tel" autoComplete="tel" style={inputStyle} />
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
@@ -184,6 +195,7 @@ export default function ContactForm() {
           id="message"
           name="message"
           rows={4}
+          defaultValue={estimateSummary(searchParams)}
           required
           maxLength={5000}
           style={{ ...inputStyle, resize: "vertical" }}
@@ -193,7 +205,15 @@ export default function ContactForm() {
 
       {status === "error" && (
         <div role="alert" style={{ color: "var(--error)", fontSize: "0.9rem" }}>
-          {errorMessage}
+          {errorMessage} You can also call{" "}
+          <a href={`tel:${site.phone}`} style={{ textDecoration: "underline", textUnderlineOffset: "2px" }}>
+            {site.phoneDisplay}
+          </a>{" "}
+          or email{" "}
+          <a href={`mailto:${site.email}`} style={{ textDecoration: "underline", textUnderlineOffset: "2px" }}>
+            {site.email}
+          </a>
+          .
         </div>
       )}
 

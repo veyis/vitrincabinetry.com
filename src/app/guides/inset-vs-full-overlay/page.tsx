@@ -105,7 +105,7 @@ export default function InsetVsFullOverlayPage() {
           </div>
 
           <div className="container" style={{ marginTop: "1.5rem" }}>
-            <div style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: "12px" }}>
+            <div tabIndex={0} role="region" aria-label="Inset vs full overlay table" style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: "12px" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
                 <thead>
                   <tr style={{ background: "var(--surface)" }}>

@@ -45,7 +45,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: site.url,
+    // Resolved against each route, so a page that inherits this block gets its own URL.
+    url: "./",
     siteName: site.name,
     title: `${site.name} — Kitchen, Bathroom & Closet Cabinetry in Easton, PA`,
     description:

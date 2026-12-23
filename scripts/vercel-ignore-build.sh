@@ -6,7 +6,7 @@
 # deployment is outside what the site build reads:
 #   - Markdown at the repo root (AGENTS.md, CLAUDE.md, README.md, ...)
 #   - root dot-directories (.github/, .claude/, .agents/, .cursor/, ...)
-#   - docs/, analysis/, tmp/, outputs/, tests/, test/, e2e/,
+#   - docs/, analysis/, tmp/, outputs/, website-review/, tests/, test/, e2e/,
 #     test-results/, playwright-report/
 # Markdown below the root (for example content/blog/*.md) still builds,
 # because sites render it.
@@ -14,6 +14,13 @@
 # Canonical copy: tier1/pxlpeak.com/scripts/vercel-ignore-build.sh in
 # ~/Desktop/websites. Edit that copy, then copy it to each site.
 set -u
+
+# A settings change (for example a new DATABASE_URL) leaves every file unchanged, so a
+# redeploy would be skipped. Set FORCE_VERCEL_BUILD=1 on the project to build anyway.
+if [ "${FORCE_VERCEL_BUILD:-}" = "1" ]; then
+  echo "ignore-build: FORCE_VERCEL_BUILD is set; building."
+  exit 1
+fi
 
 prev="${VERCEL_GIT_PREVIOUS_SHA:-}"
 if [ -z "$prev" ] || ! git cat-file -e "${prev}^{commit}" 2>/dev/null; then
@@ -28,6 +35,7 @@ if git diff --quiet "$prev" HEAD -- . \
   ':(exclude,glob)analysis/**' \
   ':(exclude,glob)tmp/**' \
   ':(exclude,glob)outputs/**' \
+  ':(exclude,glob)website-review/**' \
   ':(exclude,glob)tests/**' \
   ':(exclude,glob)test/**' \
   ':(exclude,glob)e2e/**' \

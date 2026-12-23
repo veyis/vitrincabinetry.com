@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "./ContactForm";
+import HeroVideo from "@/components/HeroVideo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,18 +20,11 @@ export default function Contact() {
       <Navbar />
 
       <section className="hero" style={{ minHeight: "60vh", padding: "180px 0 80px" }}>
-        <video
-          className="hero__video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
+        <HeroVideo
+          src="/videos/custom-kitchen-indoor-outdoor-garden-bucks-county.mp4"
           poster="/images/heros/custom-kitchen-indoor-outdoor-garden-bucks-county-poster.jpg"
-          aria-hidden="true"
-        >
-          <source media="(prefers-reduced-motion: no-preference)" src="/videos/custom-kitchen-indoor-outdoor-garden-bucks-county.mp4" type="video/mp4" />
-        </video>
+          alt=""
+        />
         <div className="hero__overlay" />
         <div className="hero__inner">
           <nav className="breadcrumb" aria-label="Breadcrumb" style={{ color: "var(--text-on-dark-muted)" }}>
@@ -50,7 +44,7 @@ export default function Contact() {
 
       <section style={{ background: "var(--background)", paddingBottom: "150px" }}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "5rem" }}>
             <div>
               <h2 style={{ fontSize: "2rem", marginBottom: "2rem" }}>Get a cabinet quote</h2>
               <p style={{ color: "var(--text-secondary)", marginBottom: "2rem" }}>
@@ -89,10 +83,10 @@ export default function Contact() {
               <div style={{ marginBottom: "2rem" }}>
                 <div style={{ fontWeight: "bold", color: "var(--primary)", marginBottom: "0.5rem" }}>Contact</div>
                 <div style={{ color: "var(--text-secondary)" }}>
-                  <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+                  <a href={`tel:${site.phone}`} style={{ display: "inline-block", padding: "0.2rem 0" }}>{site.phoneDisplay}</a>
                 </div>
                 <div style={{ color: "var(--text-secondary)" }}>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                  <a href={`mailto:${site.email}`} style={{ display: "inline-block", padding: "0.2rem 0" }}>{site.email}</a>
                 </div>
               </div>
 

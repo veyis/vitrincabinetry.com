@@ -85,6 +85,22 @@ type ContactBody = {
   honeypot?: string;
 };
 
+// The guide's short form (LeadMagnet) asks only for a first name and an email.
+const LEAD_MAGNET_TYPE = "Lead Magnet Download";
+
+const MAX_LENGTH = {
+  firstName: 100,
+  lastName: 100,
+  email: 255,
+  phone: 50,
+  audienceType: 50,
+  projectType: 100,
+} as const;
+
+function projectLabel(type: string): string {
+  return Object.hasOwn(PROJECT_TYPE_LABEL, type) ? PROJECT_TYPE_LABEL[type] : type;
+}
+
 function isString(v: unknown): v is string {
   return typeof v === "string" && v.trim().length > 0;
 }
@@ -102,6 +118,11 @@ export async function POST(req: Request) {
     );
   }
 
+  // A cross-site page can post text/plain without a CORS preflight, but not JSON.
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return NextResponse.json({ error: "Invalid form data" }, { status: 415 });
+  }
+
   let body: ContactBody;
   try {
     body = await req.json();
@@ -113,7 +134,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid form data" }, { status: 400 });
   }
 
-  const required = ["firstName", "lastName", "email", "projectType", "message"] as const;
+  for (const [k, max] of Object.entries(MAX_LENGTH)) {
+    const value: unknown = body[k as keyof typeof MAX_LENGTH];
+    if (value !== undefined && (typeof value !== "string" || value.length > max)) {
+      return NextResponse.json({ error: `Invalid field: ${k}` }, { status: 400 });
+    }
+  }
+
+  const required: (keyof ContactBody)[] = ["firstName", "email", "projectType", "message"];
+  if (body.projectType !== LEAD_MAGNET_TYPE) required.push("lastName");
   for (const k of required) {
     if (!isString(body[k])) {
       return NextResponse.json({ error: `Missing field: ${k}` }, { status: 400 });
@@ -136,7 +165,7 @@ export async function POST(req: Request) {
     const addField = (k: string, v: unknown) => {
       if (typeof v === "string" && v.trim()) fields[k] = v.trim().slice(0, 1000);
     };
-    addField("project", PROJECT_TYPE_LABEL[body.projectType!] ?? body.projectType);
+    addField("project", projectLabel(body.projectType!));
     addField("audience", body.audienceType);
     addField("referrer", req.headers.get("referer"));
     try {
@@ -150,7 +179,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           id: crypto.randomUUID(),
           form: "contact",
-          name: `${body.firstName} ${body.lastName}`.trim().slice(0, 200),
+          name: `${body.firstName} ${body.lastName ?? ""}`.trim().slice(0, 200),
           email: body.email,
           phone: body.phone || undefined,
           message: body.message!.slice(0, 5000),
@@ -171,6 +200,14 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Could not send message" }, { status: 500 });
       }
       // A filled trap field gets 200 with no id: answer as usual, so a bot sees nothing different.
+      // For anyone else, no id means nothing confirms the lead was stored.
+      if (!result.id && !isString(body.honeypot)) {
+        console.error("Portal leads API did not confirm persistence");
+        return NextResponse.json(
+          { error: "We couldn't confirm your message. Please contact us before trying again." },
+          { status: 502 },
+        );
+      }
       return NextResponse.json({ ok: true, id: result.id ?? crypto.randomUUID() });
     } catch (error) {
       console.error("Contact form error:", error);
@@ -201,13 +238,13 @@ export async function POST(req: Request) {
 
   const messageParts = [
     body.audienceType ? `Audience: ${body.audienceType}` : null,
-    `Project: ${PROJECT_TYPE_LABEL[body.projectType!] ?? body.projectType}`,
+    `Project: ${projectLabel(body.projectType!)}`,
     "",
     body.message!,
   ].filter((p): p is string => p !== null);
 
   const leadPayload: Record<string, unknown> = {
-    name: `${body.firstName} ${body.lastName}`.trim(),
+    name: `${body.firstName} ${body.lastName ?? ""}`.trim(),
     firstName: body.firstName,
     lastName: body.lastName,
     email: body.email,

@@ -72,7 +72,7 @@ export default function TeamPage() {
                   justifyContent: "center",
                   position: "relative"
                 }}>
-                  <div style={{ position: "absolute", zIndex: 1, color: "var(--text-secondary)", fontSize: "0.8rem", letterSpacing: "1px", textTransform: "uppercase" }}>Photo</div>
+                  <div style={{ position: "absolute", zIndex: 1, color: "var(--text)", fontSize: "0.8rem", letterSpacing: "1px", textTransform: "uppercase" }}>Photo</div>
                   {/* <Image src={member.image} alt={member.name} fill style={{ objectFit: "cover", zIndex: 2 }} /> */}
                 </div>
                 <h2 style={{ textAlign: "center", marginBottom: "0.25rem", fontSize: "1.5rem", color: "var(--text)" }}>{member.name}</h2>

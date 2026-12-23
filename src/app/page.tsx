@@ -384,7 +384,7 @@ export default function Home() {
       {/* Instant Project Estimator */}
       <section>
         <div className="container">
-          <KitchenEstimator townName="Bucks County & Lehigh Valley" townSlug="bucks-county" />
+          <KitchenEstimator townName="Bucks County & Lehigh Valley" />
         </div>
       </section>
 

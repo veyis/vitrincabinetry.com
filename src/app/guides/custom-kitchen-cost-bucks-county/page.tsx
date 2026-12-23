@@ -179,7 +179,7 @@ export default function CostGuidePage() {
           </div>
 
           <div className="container" style={{ marginTop: "1.5rem" }}>
-            <div style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: "12px" }}>
+            <div tabIndex={0} role="region" aria-label="Custom kitchen cost bucks county table" style={{ overflowX: "auto", border: "1px solid var(--border)", borderRadius: "12px" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.95rem" }}>
                 <thead>
                   <tr style={{ background: "var(--surface)" }}>
@@ -267,11 +267,11 @@ export default function CostGuidePage() {
           </div>
 
           <div className="container--narrow" style={{ marginBottom: "3rem" }}>
-            <LeadMagnet 
-              title="Download the 2026 Kitchen Remodel Cost Breakdown" 
-              description="Get a detailed PDF showing exactly where every dollar goes in a $65k kitchen remodel in Bucks County, from demo to finishing." 
-              buttonText="Download PDF" 
-              downloadUrl="/downloads/2026-kitchen-cost-breakdown.pdf" 
+            {/* No downloadUrl: the cost-breakdown PDF does not exist yet. */}
+            <LeadMagnet
+              title="Planning a kitchen remodel?"
+              description="Leave your name and email and we will follow up about your project."
+              buttonText="Send Inquiry"
             />
           </div>
 
